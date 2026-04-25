@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 18: Environmental Chemistry | ChemistryMaster.ng</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; line-height: 1.7; background: #f5f7fa; color: #1a1a2e; }
+        .navbar { background: linear-gradient(135deg, #1a5c2a, #0d3b1a); color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .logo h1 { font-size: 1.5rem; }
+        .nav-links { display: flex; gap: 1.5rem; }
+        .nav-links a { color: white; text-decoration: none; }
+        .premium-badge { background: #ffd700; color: #1a5c2a; padding: 0.5rem 1rem; border-radius: 30px; cursor: pointer; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; display: grid; grid-template-columns: 1fr 350px; gap: 2rem; }
+        .reading-pane { background: white; border-radius: 16px; padding: 2.5rem; }
+        .chapter-header h1 { color: #1a5c2a; font-size: 2.2rem; }
+        .learning-objectives { background: #e8f5e9; padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; border-left: 4px solid #00c853; }
+        .chapter-content h2 { color: #1a5c2a; margin: 2rem 0 1rem; border-left: 4px solid #00c853; padding-left: 1rem; }
+        .definition-box { background: #f0f7ff; border-radius: 10px; padding: 1.2rem; margin: 1.5rem 0; }
+        table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+        th, td { border: 1px solid #ddd; padding: 0.8rem; }
+        th { background: #1a5c2a; color: white; }
+        .premium-sidebar { position: sticky; top: 2rem; }
+        .premium-card { background: linear-gradient(145deg, #ffffff, #e8f5e9); border-radius: 20px; padding: 2rem 1.5rem; border: 1px solid #00c853; }
+        .price-naira { font-size: 2.5rem; font-weight: 800; color: #1a5c2a; margin: 1rem 0; }
+        .btn-premium { background: linear-gradient(135deg, #ffd700, #ffb347); color: #1a5c2a; border: none; padding: 1rem; border-radius: 50px; width: 100%; cursor: pointer; }
+        .chapter-nav { display: flex; justify-content: space-between; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #ddd; }
+        .chapter-nav a { color: #1a5c2a; text-decoration: none; }
+        .chapter-nav .next-chapter { background: #1a5c2a; color: white; padding: 0.8rem 1.5rem; border-radius: 30px; }
+        footer { text-align: center; padding: 2rem; background: #0d3b1a; color: #aaa; margin-top: 3rem; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo"><h1>🧪 ChemistryMaster.ng</h1><span>Chapter 18: Environmental Chemistry</span></div>
+    <div class="nav-links">
+        <a href="index.html">📚 Library</a>
+        <a href="dashboard.html">📊 Dashboard</a>
+        <a href="#" class="premium-badge" id="premiumBadge">✨ Go Premium ₦1,500</a>
+        <a href="#" onclick="logout()">🚪 Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+    <main class="reading-pane">
+        <div class="chapter-header"><h1>Chapter 18: Environmental Chemistry</h1><div class="chapter-meta"><span>📙 SS3 Second Term</span><span>⏱️ Reading: 30 mins</span></div></div>
+        <div class="learning-objectives"><h3>🎯 Learning Objectives</h3><ul><li>Air pollution and acid rain</li><li>Ozone depletion</li><li>Greenhouse effect</li><li>Water pollution</li><li>Green chemistry</li></ul></div>
+        
+        <article class="chapter-content">
+            <h2>18.1 Air Pollution</h2>
+            <p><strong>SO₂, NOx</strong> → Acid rain (pH<5.6). <strong>CO</strong> → Toxic, binds hemoglobin. <strong>Particulates</strong> → Respiratory issues.</p>
+            
+            <h2>18.2 Ozone Depletion</h2>
+            <div class="definition-box"><strong>CFCs</strong> break down O₃ → O₂. Increases UV radiation → skin cancer, cataracts.</div>
+            
+            <h2>18.3 Greenhouse Effect</h2>
+            <p><strong>CO₂, CH₄, H₂O vapor</strong> trap heat → Global warming → Climate change, rising sea levels.</p>
+            
+            <h2>18.4 Water Pollution</h2>
+            <p>Industrial waste, oil spills, fertilizers (eutrophication → algal blooms).</p>
+            
+            <h2>18.5 Green Chemistry</h2>
+            <p>Sustainable processes: reduce waste, renewable feedstocks, safer chemicals, energy efficiency.</p>
+        </article>
+        
+        <div class="chapter-nav"><a href="chapter17-industrial.html">← Previous: Chapter 17</a><a href="chapter19-practical.html" class="next-chapter">Next: Chapter 19 →</a></div>
+    </main>
+    
+    <aside class="premium-sidebar">
+        <div class="premium-card" id="premiumCard"><h3 style="color:#1a5c2a;">👑 Premium</h3><div class="price-naira">₦1,500</div><button class="btn-premium" onclick="openPaymentModal()">💳 Pay with Opay</button></div>
+    </aside>
+</div>
+<footer><p>© 2024 ChemistryMaster.ng</p></footer>
+
+<script>
+    let user=JSON.parse(sessionStorage.getItem('chem_user'));
+    if(!user)window.location.href='login.html';
+    let users=JSON.parse(localStorage.getItem('chem_users'))||[];
+    let uData=users.find(u=>u.id===user.id);
+    let premium=uData.premium||false;
+    if(premium)document.getElementById('premiumBadge').textContent='👑 Premium';
+    function openPaymentModal(){if(premium)return;alert('Pay ₦1,500 to Opay: 8052059012');}
+    function logout(){sessionStorage.removeItem('chem_user');window.location.href='login.html';}
+    window.openPaymentModal=openPaymentModal;window.logout=logout;
+</script>
+</body>
+</html>

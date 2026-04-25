@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 17: Industrial Chemistry | ChemistryMaster.ng</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; line-height: 1.7; background: #f5f7fa; color: #1a1a2e; }
+        .navbar { background: linear-gradient(135deg, #1a5c2a, #0d3b1a); color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .logo h1 { font-size: 1.5rem; }
+        .nav-links { display: flex; gap: 1.5rem; }
+        .nav-links a { color: white; text-decoration: none; }
+        .premium-badge { background: #ffd700; color: #1a5c2a; padding: 0.5rem 1rem; border-radius: 30px; cursor: pointer; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; display: grid; grid-template-columns: 1fr 350px; gap: 2rem; }
+        .reading-pane { background: white; border-radius: 16px; padding: 2.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .chapter-header h1 { color: #1a5c2a; font-size: 2.2rem; }
+        .learning-objectives { background: #e8f5e9; padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; border-left: 4px solid #00c853; }
+        .chapter-content h2 { color: #1a5c2a; margin: 2rem 0 1rem; border-left: 4px solid #00c853; padding-left: 1rem; }
+        .definition-box { background: #f0f7ff; border-radius: 10px; padding: 1.2rem; margin: 1.5rem 0; }
+        table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+        th, td { border: 1px solid #ddd; padding: 0.8rem; }
+        th { background: #1a5c2a; color: white; }
+        .premium-sidebar { position: sticky; top: 2rem; }
+        .premium-card { background: linear-gradient(145deg, #ffffff, #e8f5e9); border-radius: 20px; padding: 2rem 1.5rem; border: 1px solid #00c853; }
+        .price-naira { font-size: 2.5rem; font-weight: 800; color: #1a5c2a; margin: 1rem 0; }
+        .btn-premium { background: linear-gradient(135deg, #ffd700, #ffb347); color: #1a5c2a; border: none; padding: 1rem; border-radius: 50px; width: 100%; cursor: pointer; }
+        .chapter-nav { display: flex; justify-content: space-between; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #ddd; }
+        .chapter-nav a { color: #1a5c2a; text-decoration: none; }
+        .chapter-nav .next-chapter { background: #1a5c2a; color: white; padding: 0.8rem 1.5rem; border-radius: 30px; }
+        footer { text-align: center; padding: 2rem; background: #0d3b1a; color: #aaa; margin-top: 3rem; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo"><h1>🧪 ChemistryMaster.ng</h1><span>Chapter 17: Industrial Chemistry</span></div>
+    <div class="nav-links">
+        <a href="index.html">📚 Library</a>
+        <a href="dashboard.html">📊 Dashboard</a>
+        <a href="#" class="premium-badge" id="premiumBadge">✨ Go Premium ₦1,500</a>
+        <a href="#" onclick="logout()">🚪 Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+    <main class="reading-pane">
+        <div class="chapter-header"><h1>Chapter 17: Industrial Chemistry</h1><div class="chapter-meta"><span>📙 SS3 First Term</span><span>⏱️ Reading: 35 mins</span></div></div>
+        <div class="learning-objectives"><h3>🎯 Learning Objectives</h3><ul><li>Haber process (NH₃)</li><li>Contact process (H₂SO₄)</li><li>Cement and glass</li><li>Fertilizers</li></ul></div>
+        
+        <article class="chapter-content">
+            <h2>17.1 Haber Process</h2>
+            <div class="definition-box"><strong>N₂ + 3H₂ ⇌ 2NH₃</strong> (450°C, 200 atm, Fe catalyst). Ammonia for fertilizers.</div>
+            
+            <h2>17.2 Contact Process</h2>
+            <p>S+O₂→SO₂, 2SO₂+O₂⇌2SO₃ (V₂O₅, 450°C), SO₃+H₂SO₄→H₂S₂O₇, +H₂O→2H₂SO₄</p>
+            
+            <h2>17.3 Cement & Glass</h2>
+            <table><tr><th>Cement</th><th>Glass</th></tr><tr><td>Limestone+Clay (1400°C)→Clinker+Gypsum</td><td>Sand+Na₂CO₃+CaCO₃ (1500°C)</td></tr></table>
+            
+            <h2>17.4 Fertilizers</h2>
+            <p><strong>NPK:</strong> Nitrogen (NH₄NO₃, urea), Phosphorus (superphosphate), Potassium (KCl).</p>
+        </article>
+        
+        <div class="chapter-nav"><a href="chapter16-nuclear.html">← Previous: Chapter 16</a><a href="chapter18-environment.html" class="next-chapter">Next: Chapter 18 →</a></div>
+    </main>
+    
+    <aside class="premium-sidebar">
+        <div class="premium-card" id="premiumCard"><h3 style="color:#1a5c2a;">👑 Premium</h3><div class="price-naira">₦1,500</div><button class="btn-premium" onclick="openPaymentModal()">💳 Pay with Opay</button></div>
+    </aside>
+</div>
+<footer><p>© 2024 ChemistryMaster.ng</p></footer>
+
+<script>
+    let user=JSON.parse(sessionStorage.getItem('chem_user'));
+    if(!user)window.location.href='login.html';
+    let users=JSON.parse(localStorage.getItem('chem_users'))||[];
+    let uData=users.find(u=>u.id===user.id);
+    let premium=uData.premium||false;
+    if(premium)document.getElementById('premiumBadge').textContent='👑 Premium';
+    function openPaymentModal(){if(premium)return;alert('Pay ₦1,500 to Opay: 8052059012');}
+    function logout(){sessionStorage.removeItem('chem_user');window.location.href='login.html';}
+    window.openPaymentModal=openPaymentModal;window.logout=logout;
+</script>
+</body>
+</html>

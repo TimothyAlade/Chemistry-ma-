@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 15: Organic Chemistry II | ChemistryMaster.ng</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; line-height: 1.7; background: #f5f7fa; color: #1a1a2e; }
+        .navbar { background: linear-gradient(135deg, #1a5c2a, #0d3b1a); color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .logo h1 { font-size: 1.5rem; font-weight: 600; }
+        .logo span { color: #00c853; font-size: 0.9rem; display: block; }
+        .nav-links { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+        .nav-links a { color: white; text-decoration: none; font-weight: 500; }
+        .premium-badge { background: #ffd700; color: #1a5c2a; padding: 0.5rem 1rem; border-radius: 30px; font-weight: bold; cursor: pointer; }
+        .breadcrumb { max-width: 1200px; margin: 1rem auto 0; padding: 0 2rem; color: #666; font-size: 0.9rem; }
+        .breadcrumb a { color: #1a5c2a; text-decoration: none; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; display: grid; grid-template-columns: 1fr 350px; gap: 2rem; }
+        .reading-pane { background: white; border-radius: 16px; padding: 2.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .chapter-header h1 { color: #1a5c2a; font-size: 2.2rem; }
+        .learning-objectives { background: #e8f5e9; padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; border-left: 4px solid #00c853; }
+        .chapter-content h2 { color: #1a5c2a; margin: 2rem 0 1rem; border-left: 4px solid #00c853; padding-left: 1rem; }
+        .definition-box { background: #f0f7ff; border: 1px solid #b8d4f0; border-radius: 10px; padding: 1.2rem; margin: 1.5rem 0; }
+        .example-box { background: #fff8e1; border-left: 4px solid #ffc107; padding: 1.2rem; margin: 1.5rem 0; border-radius: 0 10px 10px 0; }
+        table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+        th, td { border: 1px solid #ddd; padding: 0.8rem; }
+        th { background: #1a5c2a; color: white; }
+        .key-point { background: #fff3cd; border: 1px solid #ffca2c; border-radius: 8px; padding: 1rem; margin: 1.5rem 0; }
+        .premium-sidebar { position: sticky; top: 2rem; }
+        .premium-card { background: linear-gradient(145deg, #ffffff, #e8f5e9); border-radius: 20px; padding: 2rem 1.5rem; border: 1px solid #00c853; }
+        .price-naira { font-size: 2.5rem; font-weight: 800; color: #1a5c2a; margin: 1rem 0; }
+        .btn-premium { background: linear-gradient(135deg, #ffd700, #ffb347); color: #1a5c2a; border: none; padding: 1rem; border-radius: 50px; font-weight: bold; width: 100%; cursor: pointer; margin-bottom: 10px; }
+        .btn-outline { background: transparent; border: 2px solid #1a5c2a; color: #1a5c2a; padding: 0.8rem; border-radius: 50px; width: 100%; cursor: pointer; }
+        .chapter-nav { display: flex; justify-content: space-between; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #ddd; }
+        .chapter-nav a { color: #1a5c2a; text-decoration: none; font-weight: 500; }
+        .chapter-nav .next-chapter { background: #1a5c2a; color: white; padding: 0.8rem 1.5rem; border-radius: 30px; }
+        .ai-widget { position: fixed; bottom: 20px; right: 20px; width: 380px; background: white; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.25); z-index: 1000; border: 2px solid #1a5c2a; }
+        .ai-header { background: #1a5c2a; color: white; padding: 15px; border-radius: 18px 18px 0 0; display: flex; justify-content: space-between; }
+        .ai-body { padding: 15px; height: 300px; overflow-y: auto; background: #f8f9fa; }
+        .message { padding: 10px 15px; border-radius: 15px; margin-bottom: 10px; max-width: 85%; }
+        .user-msg { background: #1a5c2a; color: white; margin-left: auto; }
+        .ai-msg { background: #e8f5e9; }
+        .ai-input { display: flex; padding: 15px; border-top: 1px solid #ddd; }
+        .ai-input input { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 30px; }
+        .ai-input button { background: #1a5c2a; color: white; border: none; padding: 10px 20px; border-radius: 30px; margin-left: 8px; cursor: pointer; }
+        .chips { display: flex; gap: 8px; padding: 0 15px 10px; }
+        .chip { background: white; border: 1px solid #1a5c2a; color: #1a5c2a; padding: 5px 12px; border-radius: 20px; font-size: 12px; cursor: pointer; }
+        .floating-btn { position: fixed; bottom: 20px; right: 20px; width: 60px; height: 60px; background: #1a5c2a; color: white; border-radius: 50%; display: none; justify-content: center; align-items: center; font-size: 28px; cursor: pointer; z-index: 999; }
+        footer { text-align: center; padding: 2rem; background: #0d3b1a; color: #aaa; margin-top: 3rem; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo"><h1>🧪 ChemistryMaster.ng</h1><span>Chapter 15: Organic Chemistry II</span></div>
+    <div class="nav-links">
+        <a href="index.html">📚 Library</a>
+        <a href="dashboard.html">📊 Dashboard</a>
+        <a href="#" class="premium-badge" id="premiumBadge">✨ Go Premium ₦1,500</a>
+        <a href="#" onclick="logout()">🚪 Logout</a>
+    </div>
+</nav>
+
+<div class="breadcrumb"><a href="index.html">Library</a> › <strong>Chapter 15: Organic Chemistry II</strong></div>
+
+<div class="container">
+    <main class="reading-pane">
+        <div class="chapter-header"><h1>Chapter 15: Organic Chemistry II</h1><div class="chapter-meta"><span>📙 SS3 First Term</span><span>⏱️ Reading: 40 mins</span></div></div>
+        <div class="learning-objectives"><h3>🎯 Learning Objectives</h3><ul><li>Describe alcohols and their reactions</li><li>Understand carboxylic acids</li><li>Explain esterification</li><li>Describe saponification (soap making)</li><li>Explain polymers and polymerization</li></ul></div>
+        
+        <article class="chapter-content">
+            <h2>15.1 Alcohols (R-OH)</h2>
+            <div class="definition-box"><strong>📌 Alcohols:</strong> Contain -OH group. General formula: CₙH₂ₙ₊₁OH. Ethanol (C₂H₅OH) made by fermentation: C₆H₁₂O₆→2C₂H₅OH+2CO₂.</div>
+            
+            <h2>15.2 Carboxylic Acids (R-COOH)</h2>
+            <p>Ethanoic acid (CH₃COOH) = vinegar. React with alcohols to form esters.</p>
+            
+            <h2>15.3 Esterification</h2>
+            <div class="formula" style="background:#1a1a2e;color:#00c853;padding:0.8rem;border-radius:8px;text-align:center;margin:1rem 0;">Acid + Alcohol ⇌ Ester + Water</div>
+            <div class="example-box"><strong>📐 CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O</strong><br>Ethanoic acid + Ethanol ⇌ Ethyl ethanoate (fruity smell)</div>
+            <p><strong>Uses:</strong> Perfumes, flavorings, solvents, biodiesel.</p>
+            
+            <h2>15.4 Saponification</h2>
+            <div class="definition-box"><strong>📌 Fat/Oil + NaOH → Soap + Glycerol</strong><br>Alkaline hydrolysis of triglycerides.</div>
+            
+            <h2>15.5 Polymers</h2>
+            <table><tr><th>Addition</th><th>Condensation</th></tr><tr><td>Monomers join directly</td><td>Loss of small molecule (H₂O)</td></tr><tr><td>Polyethene from ethene</td><td>Nylon, polyester</td></tr></table>
+            <p><strong>Common polymers:</strong> Polyethene (bags), PVC (pipes), Nylon (clothing), Protein (natural).</p>
+            
+            <div style="background:#e8f5e9;padding:1.5rem;border-radius:12px;margin-top:2rem;"><h3 style="color:#1a5c2a;">📝 Summary</h3><ul><li>Alcohols: -OH; Ethanol by fermentation</li><li>Esters: Acid+Alcohol (fruity smells)</li><li>Saponification: Fat+NaOH→Soap+Glycerol</li><li>Polymers: Addition (polyethene), Condensation (nylon)</li></ul></div>
+        </article>
+        
+        <div class="chapter-nav"><a href="chapter14-water.html">← Previous: Chapter 14</a><a href="chapter16-nuclear.html" class="next-chapter">Next: Chapter 16 →</a></div>
+    </main>
+    
+    <aside class="premium-sidebar">
+        <div class="premium-card" id="premiumCard"><h3 style="color:#1a5c2a;">👑 ChemistryMaster Premium</h3><div class="price-naira">₦1,500</div><ul style="margin:1rem 0;"><li>✅ All 20 Chapters</li><li>✅ Unlimited AI</li></ul><button class="btn-premium" onclick="openPaymentModal()">💳 Pay with Opay</button><button class="btn-outline" onclick="window.location.href='index.html'">📚 Library</button></div>
+    </aside>
+</div>
+
+<div class="ai-widget" id="aiWidget"><div class="ai-header"><span>🧪 Chemistry AI</span><span onclick="closeAI()">✕</span></div><div class="ai-body"><div class="message ai-msg"><strong>👋 Hello!</strong> Ask me about organic chemistry!</div><div id="chatMessages"></div></div><div class="chips"><span class="chip" onclick="askThis('Esterification example')">🍍 Esters</span><span class="chip" onclick="askThis('How is soap made?')">🧼 Soap</span></div><div class="ai-input"><input type="text" id="aiInput" placeholder="Ask me..." onkeypress="if(event.key==='Enter')askAI()"><button onclick="askAI()">Send</button></div></div>
+<div class="floating-btn" id="floatingBtn" onclick="openAI()">💬</div>
+<footer><p>© 2024 ChemistryMaster.ng</p></footer>
+
+<script>
+    let user=JSON.parse(sessionStorage.getItem('chem_user'));
+    if(!user)window.location.href='login.html';
+    let users=JSON.parse(localStorage.getItem('chem_users'))||[];
+    let uData=users.find(u=>u.id===user.id);
+    let premium=uData.premium||false;
+    if(premium)document.getElementById('premiumBadge').textContent='👑 Premium';
+    function addMsg(t,s){let d=document.createElement('div');d.className=`message ${s}-msg`;d.innerHTML=t;document.getElementById('chatMessages').appendChild(d);}
+    function getAI(q){
+        q=q.toLowerCase();
+        if(q.includes('ester'))return'🍍 Esterification: Acid+Alcohol⇌Ester+Water. CH₃COOH+C₂H₅OH→CH₃COOC₂H₅+H₂O. Fruity smells!';
+        if(q.includes('soap'))return'🧼 Saponification: Fat/Oil+NaOH→Soap+Glycerol. Soap has hydrophilic head and hydrophobic tail.';
+        if(q.includes('polymer'))return'🔗 Polymers: Addition (polyethene), Condensation (nylon, polyester). Natural: protein, starch, DNA.';
+        return'🤔 Try: "Esterification" or "Soap making"';
+    }
+    function askAI(){let i=document.getElementById('aiInput'),q=i.value.trim();if(!q)return;addMsg(q,'user');i.value='';setTimeout(()=>addMsg(getAI(q),'ai'),500);}
+    function askThis(q){document.getElementById('aiInput').value=q;askAI();}
+    function closeAI(){document.getElementById('aiWidget').style.display='none';document.getElementById('floatingBtn').style.display='flex';}
+    function openAI(){document.getElementById('aiWidget').style.display='block';document.getElementById('floatingBtn').style.display='none';}
+    function openPaymentModal(){if(premium)return;alert('Pay ₦1,500 to Opay: 8052059012');}
+    function logout(){sessionStorage.removeItem('chem_user');window.location.href='login.html';}
+    window.askAI=askAI;window.askThis=askThis;window.closeAI=closeAI;window.openAI=openAI;
+    window.openPaymentModal=openPaymentModal;window.logout=logout;
+</script>
+</body>
+</html>

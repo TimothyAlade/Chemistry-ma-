@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 16: Nuclear Chemistry | ChemistryMaster.ng</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; line-height: 1.7; background: #f5f7fa; color: #1a1a2e; }
+        .navbar { background: linear-gradient(135deg, #1a5c2a, #0d3b1a); color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .logo h1 { font-size: 1.5rem; }
+        .logo span { color: #00c853; font-size: 0.9rem; display: block; }
+        .nav-links { display: flex; gap: 1.5rem; }
+        .nav-links a { color: white; text-decoration: none; }
+        .premium-badge { background: #ffd700; color: #1a5c2a; padding: 0.5rem 1rem; border-radius: 30px; cursor: pointer; }
+        .breadcrumb { max-width: 1200px; margin: 1rem auto 0; padding: 0 2rem; color: #666; }
+        .breadcrumb a { color: #1a5c2a; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; display: grid; grid-template-columns: 1fr 350px; gap: 2rem; }
+        .reading-pane { background: white; border-radius: 16px; padding: 2.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .chapter-header h1 { color: #1a5c2a; font-size: 2.2rem; }
+        .learning-objectives { background: #e8f5e9; padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; border-left: 4px solid #00c853; }
+        .chapter-content h2 { color: #1a5c2a; margin: 2rem 0 1rem; border-left: 4px solid #00c853; padding-left: 1rem; }
+        .definition-box { background: #f0f7ff; border: 1px solid #b8d4f0; border-radius: 10px; padding: 1.2rem; margin: 1.5rem 0; }
+        table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+        th, td { border: 1px solid #ddd; padding: 0.8rem; }
+        th { background: #1a5c2a; color: white; }
+        .key-point { background: #fff3cd; border: 1px solid #ffca2c; border-radius: 8px; padding: 1rem; margin: 1.5rem 0; }
+        .premium-sidebar { position: sticky; top: 2rem; }
+        .premium-card { background: linear-gradient(145deg, #ffffff, #e8f5e9); border-radius: 20px; padding: 2rem 1.5rem; border: 1px solid #00c853; }
+        .price-naira { font-size: 2.5rem; font-weight: 800; color: #1a5c2a; margin: 1rem 0; }
+        .btn-premium { background: linear-gradient(135deg, #ffd700, #ffb347); color: #1a5c2a; border: none; padding: 1rem; border-radius: 50px; width: 100%; cursor: pointer; margin-bottom: 10px; }
+        .btn-outline { background: transparent; border: 2px solid #1a5c2a; color: #1a5c2a; padding: 0.8rem; border-radius: 50px; width: 100%; cursor: pointer; }
+        .chapter-nav { display: flex; justify-content: space-between; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #ddd; }
+        .chapter-nav a { color: #1a5c2a; text-decoration: none; }
+        .chapter-nav .next-chapter { background: #1a5c2a; color: white; padding: 0.8rem 1.5rem; border-radius: 30px; }
+        footer { text-align: center; padding: 2rem; background: #0d3b1a; color: #aaa; margin-top: 3rem; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo"><h1>🧪 ChemistryMaster.ng</h1><span>Chapter 16: Nuclear Chemistry</span></div>
+    <div class="nav-links">
+        <a href="index.html">📚 Library</a>
+        <a href="dashboard.html">📊 Dashboard</a>
+        <a href="#" class="premium-badge" id="premiumBadge">✨ Go Premium ₦1,500</a>
+        <a href="#" onclick="logout()">🚪 Logout</a>
+    </div>
+</nav>
+
+<div class="breadcrumb"><a href="index.html">Library</a> › <strong>Chapter 16: Nuclear Chemistry</strong></div>
+
+<div class="container">
+    <main class="reading-pane">
+        <div class="chapter-header"><h1>Chapter 16: Nuclear Chemistry</h1><div class="chapter-meta"><span>📙 SS3 First Term</span><span>⏱️ Reading: 35 mins</span></div></div>
+        <div class="learning-objectives"><h3>🎯 Learning Objectives</h3><ul><li>Define radioactivity</li><li>Distinguish α, β, γ radiation</li><li>Calculate half-life</li><li>Explain fission and fusion</li><li>Describe uses and dangers</li></ul></div>
+        
+        <article class="chapter-content">
+            <h2>16.1 Radioactivity</h2>
+            <div class="definition-box"><strong>📌 Radioactivity:</strong> Spontaneous emission of radiation from unstable nuclei.</div>
+            <table><tr><th>Type</th><th>Nature</th><th>Penetration</th><th>Stopped By</th></tr><tr><td>α</td><td>⁴₂He²⁺</td><td>Low</td><td>Paper</td></tr><tr><td>β</td><td>⁰₋₁e</td><td>Medium</td><td>3mm Al</td></tr><tr><td>γ</td><td>EM wave</td><td>High</td><td>Lead/concrete</td></tr></table>
+            
+            <h2>16.2 Half-Life (T½)</h2>
+            <div class="definition-box"><strong>📌 T½ = 0.693/λ.</strong> Time for half the nuclei to decay. N = N₀(½)^(t/T½)</div>
+            <p><strong>Example:</strong> T½=5yr, t=20yr → 4 half-lives → (½)⁴ = <strong>1/16 remaining</strong></p>
+            
+            <h2>16.3 Fission vs Fusion</h2>
+            <table><tr><th>Fission</th><th>Fusion</th></tr><tr><td>Splits U-235</td><td>Combines H→He</td></tr><tr><td>Nuclear reactors</td><td>Powers the Sun</td></tr></table>
+            
+            <h2>16.4 Uses</h2>
+            <p>Medicine (Co-60 radiotherapy), Carbon-14 dating, nuclear power, smoke detectors (Am-241).</p>
+            <div class="key-point"><strong>⚠️ Dangers:</strong> Radiation sickness, cancer, genetic mutations. Safety: shielding, distance, limited exposure.</div>
+        </article>
+        
+        <div class="chapter-nav"><a href="chapter15-organic2.html">← Previous: Chapter 15</a><a href="chapter17-industrial.html" class="next-chapter">Next: Chapter 17 →</a></div>
+    </main>
+    
+    <aside class="premium-sidebar">
+        <div class="premium-card" id="premiumCard"><h3 style="color:#1a5c2a;">👑 Premium</h3><div class="price-naira">₦1,500</div><button class="btn-premium" onclick="openPaymentModal()">💳 Pay with Opay</button></div>
+    </aside>
+</div>
+<footer><p>© 2024 ChemistryMaster.ng</p></footer>
+
+<script>
+    let user=JSON.parse(sessionStorage.getItem('chem_user'));
+    if(!user)window.location.href='login.html';
+    let users=JSON.parse(localStorage.getItem('chem_users'))||[];
+    let uData=users.find(u=>u.id===user.id);
+    let premium=uData.premium||false;
+    if(premium)document.getElementById('premiumBadge').textContent='👑 Premium';
+    function openPaymentModal(){if(premium)return;alert('Pay ₦1,500 to Opay: 8052059012');}
+    function logout(){sessionStorage.removeItem('chem_user');window.location.href='login.html';}
+    window.openPaymentModal=openPaymentModal;window.logout=logout;
+</script>
+</body>
+</html>

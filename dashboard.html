@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | ChemistryMaster.ng</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f5f7fa; }
+        .navbar { background: linear-gradient(135deg, #1a5c2a, #0d3b1a); color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo h1 { font-size: 1.5rem; }
+        .nav-links { display: flex; gap: 1.5rem; }
+        .nav-links a { color: white; text-decoration: none; font-weight: 500; }
+        .container { max-width: 800px; margin: 2rem auto; padding: 0 2rem; }
+        .card { background: white; border-radius: 16px; padding: 2rem; margin-bottom: 1.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+        .stat-box { background: white; border-radius: 12px; padding: 1.5rem; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .stat-number { font-size: 2.5rem; font-weight: bold; color: #1a5c2a; }
+        .stat-label { color: #666; margin-top: 0.5rem; }
+        .btn { padding: 1rem 2rem; border: none; border-radius: 30px; font-weight: bold; cursor: pointer; }
+        .btn-premium { background: #ffd700; color: #1a5c2a; }
+        footer { text-align: center; padding: 2rem; color: #666; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"><h1>🧪 ChemistryMaster.ng</h1></div>
+        <div class="nav-links">
+            <a href="index.html">📚 Library</a>
+            <a href="dashboard.html">📊 Dashboard</a>
+            <a href="#" onclick="logout()">🚪 Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card"><h2>Welcome, <span id="userName"></span>!</h2><p id="memberStatus"></p></div>
+        
+        <div class="stats">
+            <div class="stat-box"><div class="stat-number" id="questionsUsed">0</div><div class="stat-label">Questions Today</div></div>
+            <div class="stat-box"><div class="stat-number" id="chaptersAccess">2</div><div class="stat-label">Free Chapters</div></div>
+            <div class="stat-box"><div class="stat-number" id="accountType">Free</div><div class="stat-label">Account Type</div></div>
+        </div>
+        
+        <div class="card" style="text-align:center;">
+            <h3 id="premiumTitle">👑 Upgrade to Premium</h3>
+            <p>Unlimited AI + All 20 Chapters</p>
+            <h2 style="margin:1rem 0;">₦1,500</h2>
+            <button class="btn btn-premium" id="upgradeBtn" onclick="upgradePremium()">Upgrade Now</button>
+        </div>
+    </div>
+
+    <footer><p>© 2024 ChemistryMaster.ng</p></footer>
+
+    <script>
+        let user = JSON.parse(sessionStorage.getItem('chem_user'));
+        if (!user) window.location.href = 'login.html';
+        
+        let users = JSON.parse(localStorage.getItem('chem_users')) || [];
+        let uData = users.find(u => u.id === user.id);
+        
+        document.getElementById('userName').textContent = user.name;
+        document.getElementById('questionsUsed').textContent = user.questions || 0;
+        
+        if (user.premium) {
+            document.getElementById('accountType').textContent = 'Premium';
+            document.getElementById('memberStatus').innerHTML = '✅ Premium Member';
+            document.getElementById('premiumTitle').textContent = '👑 Premium Active';
+            document.getElementById('upgradeBtn').style.display = 'none';
+            document.getElementById('chaptersAccess').textContent = '20';
+        } else {
+            document.getElementById('memberStatus').innerHTML = '🆓 Free Account';
+        }
+        
+        function upgradePremium() {
+            if (confirm('Upgrade to Premium for ₦1,500?')) {
+                uData.premium = true;
+                localStorage.setItem('chem_users', JSON.stringify(users));
+                user.premium = true;
+                sessionStorage.setItem('chem_user', JSON.stringify(user));
+                location.reload();
+            }
+        }
+        
+        function logout() { sessionStorage.removeItem('chem_user'); window.location.href = 'login.html'; }
+        window.upgradePremium = upgradePremium;
+        window.logout = logout;
+    </script>
+</body>
+</html>

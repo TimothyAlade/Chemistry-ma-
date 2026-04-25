@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 20: Exam Revision | ChemistryMaster.ng</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; line-height: 1.7; background: #f5f7fa; color: #1a1a2e; }
+        .navbar { background: linear-gradient(135deg, #1a5c2a, #0d3b1a); color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .logo h1 { font-size: 1.5rem; font-weight: 600; }
+        .logo span { color: #00c853; font-size: 0.9rem; display: block; }
+        .nav-links { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+        .nav-links a { color: white; text-decoration: none; font-weight: 500; }
+        .premium-badge { background: #ffd700; color: #1a5c2a; padding: 0.5rem 1rem; border-radius: 30px; font-weight: bold; cursor: pointer; }
+        .breadcrumb { max-width: 1200px; margin: 1rem auto 0; padding: 0 2rem; color: #666; font-size: 0.9rem; }
+        .breadcrumb a { color: #1a5c2a; text-decoration: none; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; display: grid; grid-template-columns: 1fr 350px; gap: 2rem; }
+        .reading-pane { background: white; border-radius: 16px; padding: 2.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .chapter-header { margin-bottom: 2rem; border-bottom: 2px solid #1a5c2a; padding-bottom: 1.5rem; text-align: center; }
+        .chapter-header h1 { color: #1a5c2a; font-size: 2.2rem; }
+        .chapter-content h2 { color: #1a5c2a; margin: 2rem 0 1rem; border-left: 4px solid #00c853; padding-left: 1rem; font-size: 1.4rem; }
+        .chapter-content h3 { color: #0d3b1a; margin: 1.5rem 0 0.8rem; }
+        .definition-box { background: #f0f7ff; border: 1px solid #b8d4f0; border-radius: 10px; padding: 1rem 1.5rem; margin: 1rem 0; }
+        .formula-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin: 1rem 0; }
+        .formula-card { background: #f0f7ff; border: 1px solid #b8d4f0; border-radius: 8px; padding: 0.8rem; }
+        .formula-card strong { color: #1a5c2a; }
+        .formula { background: #1a1a2e; color: #00c853; padding: 0.3rem 0.8rem; border-radius: 5px; font-family: 'Courier New', monospace; font-size: 0.9rem; display: block; margin-top: 0.3rem; }
+        table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+        th, td { border: 1px solid #ddd; padding: 0.6rem; text-align: left; }
+        th { background: #1a5c2a; color: white; }
+        tr:nth-child(even) { background: #f8f9fa; }
+        .qa-card { background: white; border-radius: 10px; padding: 1rem; margin: 0.8rem 0; border-left: 4px solid #1a5c2a; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .qa-card .q { font-weight: 600; color: #1a5c2a; }
+        .qa-card .a { color: #00a86b; margin-top: 0.3rem; }
+        .key-point { background: #fff3cd; border: 1px solid #ffca2c; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+        .tip-box { background: #d4edda; border-left: 4px solid #00a86b; padding: 1rem; margin: 1rem 0; border-radius: 0 8px 8px 0; }
+        .warning-box { background: #f8d7da; border-left: 4px solid #dc3545; padding: 1rem; margin: 1rem 0; border-radius: 0 8px 8px 0; }
+        .congrats { background: linear-gradient(135deg, #1a5c2a, #00c853); color: white; padding: 2rem; border-radius: 16px; text-align: center; margin: 2rem 0; }
+        .congrats h2 { color: white; border: none; font-size: 1.8rem; padding: 0; }
+        .premium-sidebar { position: sticky; top: 2rem; }
+        .premium-card { background: linear-gradient(145deg, #ffffff, #e8f5e9); border-radius: 20px; padding: 2rem 1.5rem; border: 1px solid #00c853; }
+        .price-naira { font-size: 2.5rem; font-weight: 800; color: #1a5c2a; margin: 1rem 0; }
+        .btn-premium { background: linear-gradient(135deg, #ffd700, #ffb347); color: #1a5c2a; border: none; padding: 1rem; border-radius: 50px; font-weight: bold; width: 100%; cursor: pointer; margin-bottom: 10px; }
+        .btn-outline { background: transparent; border: 2px solid #1a5c2a; color: #1a5c2a; padding: 0.8rem; border-radius: 50px; width: 100%; cursor: pointer; }
+        .chapter-nav { display: flex; justify-content: space-between; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #ddd; }
+        .chapter-nav a { color: #1a5c2a; text-decoration: none; font-weight: 500; padding: 0.5rem 1rem; border-radius: 8px; }
+        .chapter-nav a:hover { background: #e8f5e9; }
+        .chapter-nav .next-chapter { background: #1a5c2a; color: white; padding: 0.8rem 1.5rem; border-radius: 30px; }
+        .ai-widget { position: fixed; bottom: 20px; right: 20px; width: 380px; background: white; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.25); z-index: 1000; border: 2px solid #1a5c2a; }
+        .ai-header { background: #1a5c2a; color: white; padding: 15px; border-radius: 18px 18px 0 0; display: flex; justify-content: space-between; }
+        .ai-body { padding: 15px; height: 300px; overflow-y: auto; background: #f8f9fa; }
+        .message { padding: 10px 15px; border-radius: 15px; margin-bottom: 10px; max-width: 85%; }
+        .user-msg { background: #1a5c2a; color: white; margin-left: auto; }
+        .ai-msg { background: #e8f5e9; }
+        .ai-input { display: flex; padding: 15px; border-top: 1px solid #ddd; }
+        .ai-input input { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 30px; }
+        .ai-input button { background: #1a5c2a; color: white; border: none; padding: 10px 20px; border-radius: 30px; margin-left: 8px; cursor: pointer; }
+        .chips { display: flex; gap: 8px; padding: 0 15px 10px; flex-wrap: wrap; }
+        .chip { background: white; border: 1px solid #1a5c2a; color: #1a5c2a; padding: 5px 12px; border-radius: 20px; font-size: 12px; cursor: pointer; }
+        .floating-btn { position: fixed; bottom: 20px; right: 20px; width: 60px; height: 60px; background: #1a5c2a; color: white; border-radius: 50%; display: none; justify-content: center; align-items: center; font-size: 28px; cursor: pointer; z-index: 999; }
+        footer { text-align: center; padding: 2rem; background: #0d3b1a; color: #aaa; margin-top: 3rem; }
+        @media (max-width: 768px) { .container { grid-template-columns: 1fr; } .formula-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo"><h1>🧪 ChemistryMaster.ng</h1><span>Chapter 20: Exam Revision 🎓</span></div>
+    <div class="nav-links">
+        <a href="index.html">📚 Library</a>
+        <a href="dashboard.html">📊 Dashboard</a>
+        <a href="#" class="premium-badge" id="premiumBadge">✨ Go Premium ₦1,500</a>
+        <a href="#" onclick="logout()">🚪 Logout</a>
+    </div>
+</nav>
+
+<div class="breadcrumb"><a href="index.html">Library</a> › <strong>Chapter 20: Exam Revision</strong></div>
+
+<div class="container">
+    <main class="reading-pane">
+        <div class="chapter-header">
+            <h1>🎓 Chapter 20: WAEC/NECO Exam Revision</h1>
+            <div class="chapter-meta"><span>📙 SS3 Second Term</span><span>⏱️ Reading: 50 mins</span></div>
+        </div>
+        
+        <!-- CONGRATULATIONS -->
+        <div class="congrats">
+            <h2>🎉 Congratulations!</h2>
+            <p style="font-size:1.2rem;">You've completed all 20 Chapters of SS1-SS3 Chemistry!</p>
+            <p>You're now ready for WAEC, NECO, and JAMB exams! 🚀</p>
+        </div>
+        
+        <h2>📐 Must-Know Formulas</h2>
+        <div class="formula-grid">
+            <div class="formula-card"><strong>Mole Concept</strong><span class="formula">n = m/M</span><span class="formula">n = V/22.4 (STP)</span></div>
+            <div class="formula-card"><strong>Concentration</strong><span class="formula">C = n/V</span><span class="formula">CaVa/Na = CbVb/Nb</span></div>
+            <div class="formula-card"><strong>pH</strong><span class="formula">pH = -log[H⁺]</span><span class="formula">pH + pOH = 14</span></div>
+            <div class="formula-card"><strong>Gas Laws</strong><span class="formula">P₁V₁ = P₂V₂ (Boyle)</span><span class="formula">V₁/T₁ = V₂/T₂ (Charles)</span></div>
+            <div class="formula-card"><strong>Electrochemistry</strong><span class="formula">m = ZIt</span><span class="formula">1F = 96,500 C</span></div>
+            <div class="formula-card"><strong>Equilibrium</strong><span class="formula">Kc = [P]/[R]</span><span class="formula">T½ = 0.693/λ</span></div>
+        </div>
+        
+        <h2>📝 20 Practice Questions</h2>
+        
+        <div class="qa-card"><div class="q">Q1: Define an element, compound, and mixture.</div><div class="a">✅ Element: Pure substance of one atom type (Fe). Compound: 2+ elements chemically combined (H₂O). Mixture: Physically mixed (air).</div></div>
+        <div class="qa-card"><div class="q">Q2: Calculate moles in 80g of NaOH (Na=23, O=16, H=1).</div><div class="a">✅ NaOH = 40 g/mol. n = 80/40 = 2 moles.</div></div>
+        <div class="qa-card"><div class="q">Q3: Balance: Fe + HCl → FeCl₂ + H₂</div><div class="a">✅ Fe + 2HCl → FeCl₂ + H₂</div></div>
+        <div class="qa-card"><div class="q">Q4: State Haber process conditions.</div><div class="a">✅ N₂+3H₂⇌2NH₃. 450°C, 200 atm, Fe catalyst.</div></div>
+        <div class="qa-card"><div class="q">Q5: pH of 0.01M HCl?</div><div class="a">✅ [H⁺]=0.01M. pH = -log(0.01) = 2.</div></div>
+        <div class="qa-card"><div class="q">Q6: First 10 elements of periodic table.</div><div class="a">✅ H, He, Li, Be, B, C, N, O, F, Ne.</div></div>
+        <div class="qa-card"><div class="q">Q7: Ionic vs covalent bonds.</div><div class="a">✅ Ionic: Electron transfer (NaCl). Covalent: Electron sharing (H₂O).</div></div>
+        <div class="qa-card"><div class="q">Q8: Formula of aluminum oxide.</div><div class="a">✅ Al³⁺ + O²⁻ → Al₂O₃.</div></div>
+        <div class="qa-card"><div class="q">Q9: Test for carbon dioxide?</div><div class="a">✅ Limewater turns milky. Ca(OH)₂+CO₂→CaCO₃↓+H₂O.</div></div>
+        <div class="qa-card"><div class="q">Q10: Esterification example.</div><div class="a">✅ CH₃COOH+C₂H₅OH⇌CH₃COOC₂H₅+H₂O (fruity smell).</div></div>
+        <div class="qa-card"><div class="q">Q11: Temporary vs permanent hard water.</div><div class="a">✅ Temporary: Ca(HCO₃)₂ (removed by boiling). Permanent: CaSO₄ (needs Na₂CO₃).</div></div>
+        <div class="qa-card"><div class="q">Q12: Three types of radiation.</div><div class="a">✅ Alpha (⁴₂He, paper), Beta (⁰₋₁e, Al), Gamma (EM, lead).</div></div>
+        <div class="qa-card"><div class="q">Q13: What is a catalyst?</div><div class="a">✅ Speeds reaction by lowering Ea, NOT consumed. Example: MnO₂ in H₂O₂.</div></div>
+        <div class="qa-card"><div class="q">Q14: Le Chatelier's Principle.</div><div class="a">✅ System at equilibrium shifts to oppose changes in conditions.</div></div>
+        <div class="qa-card"><div class="q">Q15: Molar mass of H₂SO₄ (H=1, S=32, O=16).</div><div class="a">✅ (2×1)+32+(4×16) = 98 g/mol.</div></div>
+        <div class="qa-card"><div class="q">Q16: Fission vs fusion.</div><div class="a">✅ Fission: Splitting U-235. Fusion: Combining H→He (Sun).</div></div>
+        <div class="qa-card"><div class="q">Q17: Three alloys and compositions.</div><div class="a">✅ Steel (Fe+C), Brass (Cu+Zn), Bronze (Cu+Sn).</div></div>
+        <div class="qa-card"><div class="q">Q18: Fermentation equation.</div><div class="a">✅ C₆H₁₂O₆→(yeast)→2C₂H₅OH+2CO₂.</div></div>
+        <div class="qa-card"><div class="q">Q19: Prevent rusting?</div><div class="a">✅ Painting, oiling, galvanizing (Zn), sacrificial protection.</div></div>
+        <div class="qa-card"><div class="q">Q20: Empirical formula of compound: 40% C, 6.7% H, 53.3% O.</div><div class="a">✅ C:40/12=3.33, H:6.7/1=6.7, O:53.3/16=3.33. Ratio=1:2:1 → CH₂O.</div></div>
+        
+        <h2 style="color:#dc3545; border-left:4px solid #dc3545; padding-left:1rem;">⚠️ Common Mistakes</h2>
+        <div class="warning-box"><ul><li>❌ Forgetting to balance equations</li><li>❌ Confusing Z (protons) with A (protons+neutrons)</li><li>❌ Using °C instead of Kelvin (K=°C+273)</li><li>❌ Forgetting units (mol, g, dm³)</li><li>❌ Not converting cm³ to dm³ (÷1000)</li></ul></div>
+        
+        <h2 style="color:#00a86b; border-left:4px solid #00a86b; padding-left:1rem;">✅ Exam Tips</h2>
+        <div class="tip-box"><ul><li>✅ Read ALL questions first</li><li>✅ Show ALL working steps</li><li>✅ Answer objectives quickly</li><li>✅ Label diagrams clearly</li><li>✅ Check work if time permits</li></ul></div>
+        
+        <div class="congrats" style="margin-top:2rem;">
+            <h2>🏆 You're Exam Ready!</h2>
+            <p>Review each chapter, practice, and enter with confidence!</p>
+            <p style="font-size:1.5rem; margin-top:1rem;">🧪⚗️🔬 Good Luck! 🔬⚗️🧪</p>
+        </div>
+        
+        <div class="chapter-nav"><a href="chapter19-practical.html">← Previous: Chapter 19</a><a href="index.html" class="next-chapter">📚 Back to Library</a></div>
+    </main>
+    
+    <aside class="premium-sidebar">
+        <div class="premium-card" id="premiumCard"><h3 style="color:#1a5c2a;">👑 ChemistryMaster Premium</h3><div class="price-naira">₦1,500</div><ul style="margin:1rem 0;"><li>✅ All 20 Chapters</li><li>✅ Unlimited AI Tutor</li></ul><button class="btn-premium" onclick="openPaymentModal()">💳 Pay with Opay</button><button class="btn-outline" onclick="window.location.href='index.html'">📚 Library</button></div>
+    </aside>
+</div>
+
+<div class="ai-widget" id="aiWidget"><div class="ai-header"><span>🧪 Chemistry AI</span><span onclick="closeAI()">✕</span></div><div class="ai-body"><div class="message ai-msg"><strong>👋 Hello!</strong> Ask me any exam question!</div><div id="chatMessages"></div></div><div class="chips"><span class="chip" onclick="askThis('Mole concept formula')">🔢 Moles</span><span class="chip" onclick="askThis('pH calculation')">📊 pH</span><span class="chip" onclick="askThis('Balancing equations')">⚖️ Balance</span></div><div class="ai-input"><input type="text" id="aiInput" placeholder="Ask me..." onkeypress="if(event.key==='Enter')askAI()"><button onclick="askAI()">Send</button></div></div>
+<div class="floating-btn" id="floatingBtn" onclick="openAI()">💬</div>
+<footer><p>© 2024 ChemistryMaster.ng — Complete Chemistry Curriculum 🎓</p></footer>
+
+<script>
+    let user=JSON.parse(sessionStorage.getItem('chem_user'));
+    if(!user)window.location.href='login.html';
+    let users=JSON.parse(localStorage.getItem('chem_users'))||[];
+    let uData=users.find(u=>u.id===user.id);
+    let premium=uData.premium||false;
+    if(premium){document.getElementById('premiumBadge').textContent='👑 Premium';document.getElementById('premiumBadge').style.background='#00a86b';}
+    function addMsg(t,s){let d=document.createElement('div');d.className=`message ${s}-msg`;d.innerHTML=t;document.getElementById('chatMessages').appendChild(d);}
+    function getAI(q){
+        q=q.toLowerCase();
+        if(q.includes('mole'))return'🔢 n=m/M. Molar mass = sum of atomic masses. Example: NaOH=40g/mol.';
+        if(q.includes('ph')){let n=q.match(/[\d.]+/);if(n)return'📊 pH=-log[H⁺]=-log('+n[0]+')='+(-Math.log10(parseFloat(n[0])));}
+        if(q.includes('balance'))return'⚖️ Count atoms both sides, add coefficients, never change subscripts!';
+        if(q.includes('hello')||q.includes('hi'))return'👋 Hello! Ask me any exam question!';
+        return'🤔 Try: "Mole concept" or "pH calculation" or "Balancing equations"';
+    }
+    function askAI(){let i=document.getElementById('aiInput'),q=i.value.trim();if(!q)return;addMsg(q,'user');i.value='';setTimeout(()=>addMsg(getAI(q),'ai'),500);}
+    function askThis(q){document.getElementById('aiInput').value=q;askAI();}
+    function closeAI(){document.getElementById('aiWidget').style.display='none';document.getElementById('floatingBtn').style.display='flex';}
+    function openAI(){document.getElementById('aiWidget').style.display='block';document.getElementById('floatingBtn').style.display='none';}
+    function openPaymentModal(){if(premium)return;alert('Pay ₦1,500 to Opay: 8052059012 - Alade Timothy Olarewaju');}
+    function logout(){sessionStorage.removeItem('chem_user');window.location.href='login.html';}
+    window.askAI=askAI;window.askThis=askThis;window.closeAI=closeAI;window.openAI=openAI;
+    window.openPaymentModal=openPaymentModal;window.logout=logout;
+</script>
+</body>
+</html>
